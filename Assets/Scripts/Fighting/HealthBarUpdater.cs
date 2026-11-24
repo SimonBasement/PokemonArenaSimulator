@@ -7,6 +7,7 @@ public class HealthBarUpdater : MonoBehaviour
     [SerializeField] private Slider _healthSlider;
     [SerializeField] private Slider _staminaSlider;
     [SerializeField] private TextMeshProUGUI _healthCount;
+    [SerializeField] private TextMeshProUGUI _name;
     FighterAttributes _fighterAttributes;
 
     private void Start()
@@ -14,6 +15,7 @@ public class HealthBarUpdater : MonoBehaviour
         _fighterAttributes = GetComponent<FighterAttributes>();
         SetSlider();
         SetHealthCount();
+        SetName();
     }
 
     public void ValueChange()
@@ -37,5 +39,10 @@ public class HealthBarUpdater : MonoBehaviour
     private void SetHealthCount()
     {
         _healthCount.text = _fighterAttributes.GetHealth() + "/" + _fighterAttributes.GetStartHealth();
+    }
+
+    private void SetName()
+    {
+        _name.text = _fighterAttributes.GetName();
     }
 }

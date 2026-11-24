@@ -10,6 +10,7 @@ public class PlayerAttack : MonoBehaviour
 
     [SerializeField] private GameObject _target;
     [SerializeField] private TextMeshProUGUI _announcer;
+    [SerializeField] private NewTurnmanager _newTurnmanager;
 
 
     private FighterAttributes _targetAttributes;
@@ -44,6 +45,7 @@ public class PlayerAttack : MonoBehaviour
     {
         if (HasTurn) //Check if its the fighters turn
         {
+            _newTurnmanager.didExecute = true;
             if (_attributes.GetStamina() >= attack.StaminaCost) //check if fighter has enough stamina
             {
                 _attributes.ReduceStamina(attack.StaminaCost); //reduce StaminaCost

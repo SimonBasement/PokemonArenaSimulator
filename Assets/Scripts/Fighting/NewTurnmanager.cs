@@ -14,14 +14,35 @@ public class NewTurnmanager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _attack1Button;
     [SerializeField] private TextMeshProUGUI _attack2Button;
 
-    private void Update()
+    public bool didExecute = false;
+
+    private bool _fightIsRunning = true;
+    private int _roundCount = 0;
+    private int _fighterCount;
+
+    private void Start()
     {
-        //get order of attacks
-        _fighter = GetOrder(_fighter);
-        //let fighter attack
-        for(int i = 0; i < _fighter.Length; i++)
+        _fighterCount = _fighter.Length;
+        while (_fightIsRunning && _roundCount < 10) //iterates over rounds
         {
-            Select(_fighter[i]);
+            _fighter = GetOrder(_fighter);
+            int fighterIndex = 0;
+            while (fighterIndex <= _fighterCount) //iterates over fighters
+            {
+                Select(_fighter[fighterIndex]);
+                if (didExecute)
+                {
+                    fighterIndex++;
+                    didExecute = false;
+                    _roundCount++;
+                }
+                
+            }
+            
+            Debug.Log(_fighter.Length);
+            //let fighter attack
+            
+            
         }
     }
 
@@ -29,9 +50,12 @@ public class NewTurnmanager : MonoBehaviour
     {
         GameObject[] orderedList = fighters;
 
-        for(int i = 0; i < _fighter.Length; i++) //bubble sort
+        //Debug.Log(fighters[0].GetComponent<FighterAttributes>().GetName());
+        //Debug.Log(fighters[1].GetComponent<FighterAttributes>().GetName());
+
+        for (int i = 0; i < _fighter.Length; i++) //bubble sort
         {
-            for(int j = i + 1; j <= _fighter.Length; j++)
+            for (int j = i + 1; j < _fighter.Length; j++)
             {
                 int SpeedI = _fighter[i].GetComponent<FighterAttributes>().GetSpeed();
                 int SpeedJ = _fighter[j].GetComponent<FighterAttributes>().GetSpeed();
@@ -49,10 +73,12 @@ public class NewTurnmanager : MonoBehaviour
 
     private void Select(GameObject fighter)
     {
+        Debug.Log(fighter.GetComponent<FighterAttributes>().GetName());
         FighterAttributes attributes = fighter.GetComponent<FighterAttributes>();
-        _announcer.text = fighter.name + "s turn!";
+        _announcer.text = attributes.GetName() + "s turn!";
 
         _attack1Button.text = attributes.Attack1.name;
         _attack2Button.text = attributes.Attack2.name;
     }
+
 }
