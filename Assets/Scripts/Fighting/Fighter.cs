@@ -42,6 +42,9 @@ public class Fighter : ScriptableObject
     public int GetDefense() { return _defense; }
     public string GetName() { return _name; }
     public int GetSpeed() { return _speed; }
+    
+    public Sprite GetFrontSprite() { return PicutreFront;}
+    public Sprite GetBackSprite() { return PicutreBack;}
 
     public void ReduceHealth(int damage)
     {

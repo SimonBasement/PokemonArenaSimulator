@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951cdb2c1fc2fa6469e3bb30e7335a4c, type: 3}
+  m_Name: Bulbor
+  m_EditorClassIdentifier: Assembly-CSharp::Fighter
+  _name: Bulbor
+  _health: 70
+  _stamina: 30
+  _damage: 45
+  _agility: 65
+  _precision: 25
+  _specialAttack: 40
+  _specialDefense: 70
+  _defense: 90
+  _speed: 20
+  Attack1: {fileID: 11400000, guid: e832d36a658bd6f4584946618d598f9a, type: 2}
+  Attack2: {fileID: 11400000, guid: 01d8ac5ff063fdb42bb46b69c2b08df3, type: 2}
+  PicutreFront: {fileID: 1358424781675055597, guid: 93ee3651701259f4e851976490441747, type: 3}
+  PicutreBack: {fileID: 1358424781675055597, guid: 93ee3651701259f4e851976490441747, type: 3}

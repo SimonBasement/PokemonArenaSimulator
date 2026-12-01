@@ -9,8 +9,8 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private GameObject _enemyFighter;
     [SerializeField] private TextMeshProUGUI _announcer;
 
-    private PlayerAttack _playerFighterAttack;
-    private PlayerAttack _enemyFighterAttack;
+    private FighterAttack _fighterFighterAttack;
+    private FighterAttack _enemyFighterAttack;
 
     private FighterAttributes _playerFighterAttributes;
     private FighterAttributes _enemyFighterAttributes;
@@ -21,25 +21,25 @@ public class TurnManager : MonoBehaviour
 
     void Start()
     {
-        _playerFighterAttack = _playerFighter.GetComponent<PlayerAttack>();
-        _enemyFighterAttack = _enemyFighter.GetComponent<PlayerAttack>();
+        _fighterFighterAttack = _playerFighter.GetComponent<FighterAttack>();
+        _enemyFighterAttack = _enemyFighter.GetComponent<FighterAttack>();
 
         _playerFighterAttributes = _playerFighter.GetComponent<FighterAttributes>();
         _enemyFighterAttributes = _enemyFighter.GetComponent<FighterAttributes>();
 
-        _playerFighterAttack.HasTurn = true;
+        _fighterFighterAttack.HasTurn = true;
 
         _announcer.text = "Fight started!";
 
-        _attack1Button.text = _playerFighterAttributes.Attack1.name;
-        _attack2Button.text = _playerFighterAttributes.Attack2.name;
+        _attack1Button.text = _playerFighterAttributes.GetAttack1().name;
+        _attack2Button.text = _playerFighterAttributes.GetAttack2().name;
 
     }
 
     private void Update()
     {
 
-        if (!_playerFighterAttack.HasTurn)
+        if (!_fighterFighterAttack.HasTurn)
         {
             _enemyFighterAttack.HasTurn = true;
             StartCoroutine(ExecuteTurn());
@@ -51,7 +51,7 @@ public class TurnManager : MonoBehaviour
         yield return new WaitForSeconds(1);
 
         _enemyFighterAttack.Attack1();
-        _playerFighterAttack.HasTurn = true;
+        _fighterFighterAttack.HasTurn = true;
     }
 
 }

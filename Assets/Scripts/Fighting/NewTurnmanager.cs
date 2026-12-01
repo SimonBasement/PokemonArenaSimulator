@@ -7,7 +7,7 @@ public class NewTurnmanager : MonoBehaviour
 {
     [SerializeField] private GameObject[] _fighter;
 
-    private PlayerAttack _fighterAttack;
+    private FighterAttack _fighterAttack;
     private FighterAttributes _fighterAttributes;
 
     [SerializeField] private TextMeshProUGUI _announcer;
@@ -77,8 +77,8 @@ public class NewTurnmanager : MonoBehaviour
         FighterAttributes attributes = fighter.GetComponent<FighterAttributes>();
         _announcer.text = attributes.GetName() + "s turn!";
 
-        _attack1Button.text = attributes.Attack1.name;
-        _attack2Button.text = attributes.Attack2.name;
+        _attack1Button.text = attributes.GetAttack1().name;
+        _attack2Button.text = attributes.GetAttack2().name;
     }
 
 }

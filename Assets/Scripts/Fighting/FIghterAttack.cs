@@ -4,7 +4,7 @@ using System.Collections;
 using UnityEngine.InputSystem;
 using UnityEngineInternal;
 
-public class PlayerAttack : MonoBehaviour
+public class FighterAttack : MonoBehaviour
 {
     private FighterAttributes _attributes;
 
@@ -34,11 +34,11 @@ public class PlayerAttack : MonoBehaviour
 
     public void Attack1()
     {
-        ExecuteAttack(_attributes.Attack1);
+        ExecuteAttack(_attributes.GetAttack1());
     }
     public void Attack2()
     {
-        ExecuteAttack(_attributes.Attack2);
+        ExecuteAttack(_attributes.GetAttack2());
     }
 
     public void ExecuteAttack(Attacks attack)
