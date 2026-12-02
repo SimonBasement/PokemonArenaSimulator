@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TurnManager : MonoBehaviour
+public class OldTurnManager : MonoBehaviour
 {
     [SerializeField] private GameObject _playerFighter;
     [SerializeField] private GameObject _enemyFighter;

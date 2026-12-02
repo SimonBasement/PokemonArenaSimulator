@@ -246,6 +246,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6569278495445776615, guid: 1b748629067814e42b4b4ca0b0077e4d, type: 3}
+      propertyPath: Fighter1
+      value: 
+      objectReference: {fileID: 11400000, guid: ceeb6200ba36cd14387fdf7121c56871, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -287,7 +291,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 637.59485, y: 411.05286}
+  m_AnchoredPosition: {x: 251, y: 180}
   m_SizeDelta: {x: 391.0336, y: 106.136}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &709400417
@@ -452,7 +456,7 @@ Canvas:
   m_GameObject: {fileID: 727507173}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -712,7 +716,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -391.5857, y: -95.86005}
+  m_AnchoredPosition: {x: -101, y: -155}
   m_SizeDelta: {x: 740.8287, y: 703.7201}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1931831353 stripped
@@ -1036,6 +1040,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerRoster
       objectReference: {fileID: 0}
+    - target: {fileID: 5572331027141397376, guid: 70a4564facf914a16ba26667e2201810, type: 3}
+      propertyPath: Fighter1
+      value: 
+      objectReference: {fileID: 11400000, guid: bf77a81919f804969b93382457f20566, type: 2}
     - target: {fileID: 5823741063587254736, guid: 70a4564facf914a16ba26667e2201810, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1037.0328
