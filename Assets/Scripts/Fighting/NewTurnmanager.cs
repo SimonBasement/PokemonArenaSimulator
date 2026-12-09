@@ -1,11 +1,12 @@
 using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NewTurnmanager : MonoBehaviour
 {
-    [SerializeField] private GameObject[] _fighter;
+    [SerializeField] private Fighter[] _fighter;
+    [SerializeField] private int _maxRounds = 10;
 
     private FighterAttack _fighterAttack;
     private FighterAttributes _fighterAttributes;
@@ -17,56 +18,43 @@ public class NewTurnmanager : MonoBehaviour
     public bool didExecute = false;
 
     private bool _fightIsRunning = true;
-    private int _roundCount = 0;
+    private int _roundCount = 0; //counts how many full rounds have been executed
     private int _fighterCount;
+    public int _fighterIndex = 0; //counts how many fighters had their turn this round
 
     private void Start()
     {
         _fighterCount = _fighter.Length;
-        while (_fightIsRunning && _roundCount < 10) //iterates over rounds
+        while (_fightIsRunning && _roundCount < _maxRounds) //iterates over rounds
         {
-            _fighter = GetOrder(_fighter);
-            int fighterIndex = 0;
-            while (fighterIndex <= _fighterCount) //iterates over fighters
-            {
-                Select(_fighter[fighterIndex]);
-                if (didExecute)
-                {
-                    fighterIndex++;
-                    didExecute = false;
-                    _roundCount++;
-                }
-                
-            }
-            
-            Debug.Log(_fighter.Length);
-            //let fighter attack
-            
-            
+            //_attack1Button.text = _fighter[_fighterIndex].GetComponent<FighterAttributes>().GetAttack1().AttackName; //changes name on the buttons
+            //_attack2Button.text = _fighter[_fighterIndex].GetComponent<FighterAttributes>().GetAttack2().AttackName;
+
+            gameObject.GetComponent<TurnExecute>().CurrentFighter = _fighter[_fighterIndex]; //sets current fighter as current one in TurnExecute
         }
     }
 
-    public GameObject[] GetOrder(GameObject[] fighters)
+    public Fighter[] GetOrder(Fighter[] fighters)
     {
-        GameObject[] orderedList = fighters;
+        Fighter[] orderedList = fighters;
 
         //Debug.Log(fighters[0].GetComponent<FighterAttributes>().GetName());
         //Debug.Log(fighters[1].GetComponent<FighterAttributes>().GetName());
 
-        for (int i = 0; i < _fighter.Length; i++) //bubble sort
-        {
-            for (int j = i + 1; j < _fighter.Length; j++)
-            {
-                int SpeedI = _fighter[i].GetComponent<FighterAttributes>().GetSpeed();
-                int SpeedJ = _fighter[j].GetComponent<FighterAttributes>().GetSpeed();
-                if (SpeedJ < SpeedI)
-                {
-                    GameObject temp = _fighter[i];
-                    _fighter[i] = _fighter[j];
-                    _fighter[j] = temp;
-                }
-            }
-        }
+        //for (int i = 0; i < _fighter.Length; i++) //bubble sort
+        //{
+        //    for (int j = i + 1; j < _fighter.Length; j++)
+        //    {
+        //        int SpeedI = _fighter[i].GetComponent<FighterAttributes>().GetSpeed();
+        //        int SpeedJ = _fighter[j].GetComponent<FighterAttributes>().GetSpeed();
+        //        if (SpeedJ < SpeedI)
+        //        {
+        //            Fighter temp = _fighter[i];
+        //            _fighter[i] = _fighter[j];
+        //            _fighter[j] = temp;
+        //        }
+        //    }
+        //}
 
         return orderedList;
     }

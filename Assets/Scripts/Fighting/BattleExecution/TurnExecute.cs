@@ -4,25 +4,22 @@ using UnityEngine.UI;
 
 public class TurnExecute : MonoBehaviour
 {
-    private Fighter _currentFighter;
+    public Fighter CurrentFighter;
     private Fighter _target;
-    [SerializeField] private Button _attack1;
-    [SerializeField] private Button _attack2;
 
     
-    private Attacks ChooseAttack()
+    public void Attack1() //lets the button set on the funciton
     {
-        _attack1.onClick.AddListener(()=>_currentFighter.GetComponent<FighterAttributes>().GetAttack1());
-        _attack2.onClick.AddListener(() => _currentFighter.GetComponent<FighterAttributes>().GetAttack2());
+        ExecuteAttack(CurrentFighter.Attack1);
+    }
+    public void Attack2() //lets the button set on the funciton
+    {
+        ExecuteAttack(CurrentFighter.Attack2);
     }
 
-    private Fighter ChooseTarget()
+    public void ExecuteAttack(Attacks attack)
     {
-
-    }
-
-    public void ExecuteAttack()
-    {
-
+        gameObject.GetComponent<TurnCalculator>().DelegateAttack(attack, CurrentFighter, _target); //pass the matching attack to the TurnCalculator
+        gameObject.GetComponent<NewTurnmanager>()._fighterIndex++;
     }
 }

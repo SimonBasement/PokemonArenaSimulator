@@ -877,6 +877,7 @@ MonoBehaviour:
   _specialAttack: 20
   _specialDefense: 40
   _defense: 40
+  _speed: 0
   Attack1: {fileID: 11400000, guid: 01d8ac5ff063fdb42bb46b69c2b08df3, type: 2}
   Attack2: {fileID: 11400000, guid: 1bd9fbab560127f43ad99e47d2f3eb69, type: 2}
   _enemyHealthBar: {fileID: 1228173136}
@@ -895,6 +896,7 @@ MonoBehaviour:
   _healthSlider: {fileID: 366616439}
   _staminaSlider: {fileID: 847312367}
   _healthCount: {fileID: 1799705996}
+  _name: {fileID: 0}
 --- !u!114 &438874079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -909,6 +911,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   _target: {fileID: 1228173132}
   _announcer: {fileID: 1924253168}
+  _newTurnmanager: {fileID: 0}
   HasTurn: 0
 --- !u!95 &438874080
 Animator:
@@ -2195,6 +2198,7 @@ MonoBehaviour:
   _specialAttack: 10
   _specialDefense: 25
   _defense: 10
+  _speed: 0
   Attack1: {fileID: 11400000, guid: e832d36a658bd6f4584946618d598f9a, type: 2}
   Attack2: {fileID: 11400000, guid: 1bd9fbab560127f43ad99e47d2f3eb69, type: 2}
   _enemyHealthBar: {fileID: 438874078}
@@ -2213,6 +2217,7 @@ MonoBehaviour:
   _healthSlider: {fileID: 1515194155}
   _staminaSlider: {fileID: 342485007}
   _healthCount: {fileID: 681263716}
+  _name: {fileID: 0}
 --- !u!114 &1228173137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2227,6 +2232,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   _target: {fileID: 438874074}
   _announcer: {fileID: 1924253168}
+  _newTurnmanager: {fileID: 0}
   HasTurn: 0
 --- !u!95 &1228173138
 Animator:
@@ -3255,6 +3261,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1916887089}
   - component: {fileID: 1916887088}
+  - component: {fileID: 1916887090}
   m_Layer: 0
   m_Name: TurnManager
   m_TagString: Untagged
@@ -3269,7 +3276,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1916887087}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c6b683191964834b95a0615e3b46982, type: 3}
   m_Name: 
@@ -3294,6 +3301,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1916887090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916887087}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b1a3f4345b46944e88e0d56fe1646c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewTurnmanager
+  _fighter: []
+  _announcer: {fileID: 0}
+  _attack1Button: {fileID: 0}
+  _attack2Button: {fileID: 0}
+  didExecute: 0
 --- !u!1 &1924253167
 GameObject:
   m_ObjectHideFlags: 0

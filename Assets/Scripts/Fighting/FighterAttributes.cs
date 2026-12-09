@@ -77,7 +77,12 @@ public class FighterAttributes : MonoBehaviour
           _damage -= nerf;
      }
 
-     public void ReduceSpeed(int nerf)
+    public void IncreaseDamage(int buff)
+    {
+        _damage += buff;
+    }
+
+    public void ReduceSpeed(int nerf)
      {
           _speed -= nerf;
      }
