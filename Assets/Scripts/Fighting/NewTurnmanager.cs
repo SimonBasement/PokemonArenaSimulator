@@ -1,72 +1,90 @@
-using System.Collections;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class NewTurnmanager : MonoBehaviour
 {
-    [SerializeField] private Fighter[] _fighter;
+    [SerializeField] private FighterAttributes[] _team1;
+    [SerializeField] private FighterAttributes[] _team2;
     [SerializeField] private int _maxRounds = 10;
-
-    private FighterAttack _fighterAttack;
-    private FighterAttributes _fighterAttributes;
-
-    [SerializeField] private TextMeshProUGUI _announcer;
+    
     [SerializeField] private TextMeshProUGUI _attack1Button;
     [SerializeField] private TextMeshProUGUI _attack2Button;
+    [SerializeField] private AnnouncerManager _announcerManager;
 
-    public bool didExecute = false;
-
-    private bool _fightIsRunning = true;
-    private int _roundCount = 0; //counts how many full rounds have been executed
-    private int _fighterCount;
-    public int _fighterIndex = 0; //counts how many fighters had their turn this round
+    private FighterAttributes[] _order;
+    private int _fighterIndex = -1;
+    private int _roundCount = 0;
 
     private void Start()
     {
-        _fighterCount = _fighter.Length;
-        while (_fightIsRunning && _roundCount < _maxRounds) //iterates over rounds
-        {
-            //_attack1Button.text = _fighter[_fighterIndex].GetComponent<FighterAttributes>().GetAttack1().AttackName; //changes name on the buttons
-            //_attack2Button.text = _fighter[_fighterIndex].GetComponent<FighterAttributes>().GetAttack2().AttackName;
+        // put both teams into one array
+        _order = new FighterAttributes[_team1.Length + _team2.Length];
+        _team1.CopyTo(_order, 0);
+        _team2.CopyTo(_order, _team1.Length);
 
-            gameObject.GetComponent<TurnExecute>().CurrentFighter = _fighter[_fighterIndex]; //sets current fighter as current one in TurnExecute
+        foreach (FighterAttributes fighter in _order) fighter.InitData();
+
+        // fastest first
+        Array.Sort(_order, (a, b) => b.GetSpeed().CompareTo(a.GetSpeed()));
+        
+        NextTurn();
+    }
+
+    public void NextTurn()
+    {
+        if (IsDefeated(_team1) || IsDefeated(_team2))
+        {
+            EndFight();
+            return;
+        }
+
+        // go to the next fighter who is still alive
+        do
+        {
+            _fighterIndex = (_fighterIndex + 1) % _order.Length;
+            if (_fighterIndex == 0) _roundCount++; // a new round starts
+        }
+        while (_order[_fighterIndex].GetHealth() <= 0);
+
+        if (_roundCount > _maxRounds)
+        {
+            EndFight();
+            return;
+        }
+
+        FighterAttributes current = _order[_fighterIndex];
+        current.GainStamina();
+        GetComponent<TurnExecute>().CurrentFighter = current;
+        
+        StartCoroutine(_announcerManager.SayWhosTurn(current));
+        _attack1Button.text = current.GetAttack1().AttackName;
+        _attack2Button.text = current.GetAttack2().AttackName;
+        UpdateBars();
+    }
+    
+    private void UpdateBars()
+    {
+        foreach (FighterAttributes fighter in _order)
+        {
+            fighter.GetComponent<HealthBarUpdater>().ValueChange();
         }
     }
 
-    public Fighter[] GetOrder(Fighter[] fighters)
+    private bool IsDefeated(FighterAttributes[] team)
     {
-        Fighter[] orderedList = fighters;
-
-        //Debug.Log(fighters[0].GetComponent<FighterAttributes>().GetName());
-        //Debug.Log(fighters[1].GetComponent<FighterAttributes>().GetName());
-
-        //for (int i = 0; i < _fighter.Length; i++) //bubble sort
-        //{
-        //    for (int j = i + 1; j < _fighter.Length; j++)
-        //    {
-        //        int SpeedI = _fighter[i].GetComponent<FighterAttributes>().GetSpeed();
-        //        int SpeedJ = _fighter[j].GetComponent<FighterAttributes>().GetSpeed();
-        //        if (SpeedJ < SpeedI)
-        //        {
-        //            Fighter temp = _fighter[i];
-        //            _fighter[i] = _fighter[j];
-        //            _fighter[j] = temp;
-        //        }
-        //    }
-        //}
-
-        return orderedList;
+        foreach (FighterAttributes fighter in team)
+        {
+            if (fighter.GetHealth() > 0) return false;
+        }
+        return true;
     }
 
-    private void Select(GameObject fighter)
+    private void EndFight()
     {
-        Debug.Log(fighter.GetComponent<FighterAttributes>().GetName());
-        FighterAttributes attributes = fighter.GetComponent<FighterAttributes>();
-        _announcer.text = attributes.GetName() + "s turn!";
-
-        _attack1Button.text = attributes.GetAttack1().name;
-        _attack2Button.text = attributes.GetAttack2().name;
+        UpdateBars();
+        _attack1Button.GetComponentInParent<Button>().interactable = false;
+        _attack2Button.GetComponentInParent<Button>().interactable = false;
     }
-
 }

@@ -21,7 +21,7 @@ MonoBehaviour:
   _specialAttack: 20
   _specialDefense: 40
   _defense: 60
-  _speed: 40
+  _speed: 90
   Attack1: {fileID: 11400000, guid: 1bd9fbab560127f43ad99e47d2f3eb69, type: 2}
   Attack2: {fileID: 11400000, guid: e832d36a658bd6f4584946618d598f9a, type: 2}
   PicutreFront: {fileID: 21300000, guid: fe43bfe153e7b2c4f901e3305a3162e4, type: 3}

@@ -1,25 +1,39 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 using UnityEngine.UI;
 
 public class TurnExecute : MonoBehaviour
 {
-    public Fighter CurrentFighter;
-    private Fighter _target;
+    public FighterAttributes CurrentFighter;
+    private FighterAttributes _target;
 
+    [SerializeField] private AnnouncerManager _announcerManager;
     
-    public void Attack1() //lets the button set on the funciton
+    public void Attack1()
     {
-        ExecuteAttack(CurrentFighter.Attack1);
-    }
-    public void Attack2() //lets the button set on the funciton
-    {
-        ExecuteAttack(CurrentFighter.Attack2);
+        StopAllCoroutines();
+        StartCoroutine(ExecuteAttack(CurrentFighter.GetAttack1()));
     }
 
-    public void ExecuteAttack(Attacks attack)
+    public void Attack2()
     {
-        gameObject.GetComponent<TurnCalculator>().DelegateAttack(attack, CurrentFighter, _target); //pass the matching attack to the TurnCalculator
-        gameObject.GetComponent<NewTurnmanager>()._fighterIndex++;
+        StopAllCoroutines();
+        StartCoroutine(ExecuteAttack(CurrentFighter.GetAttack2()));
+    }
+
+    private IEnumerator ExecuteAttack(Attacks attack)
+    {
+        _target = null;
+        yield return new WaitUntil(() => _target != null);
+
+        GetComponent<TurnCalculator>().DelegateAttack(attack, CurrentFighter, _target);
+        yield return _announcerManager.SayAttack(CurrentFighter, attack);
+        GetComponent<NewTurnmanager>().NextTurn();
+    }
+
+    public void GetTarget(FighterAttributes clicked)
+    {
+        _target = clicked;
     }
 }
