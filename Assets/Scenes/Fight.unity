@@ -369,7 +369,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 120}
+  m_SizeDelta: {x: 160.595, y: 89.539}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &456747945
 MonoBehaviour:
@@ -470,6 +470,7 @@ GameObject:
   - component: {fileID: 769195970}
   - component: {fileID: 769195971}
   - component: {fileID: 769195972}
+  - component: {fileID: 769195973}
   m_Layer: 0
   m_Name: PlayerFighter
   m_TagString: Fighter
@@ -636,6 +637,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarUpdater
   _barsPrefab: {fileID: 8384802388159603054, guid: 996cebf562944ec44b994b909a421571, type: 3}
   _offset: {x: 0, y: 1.5, z: 0}
+--- !u!114 &769195973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769195965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6ff3b22e1541641960e2057bcca067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterTooltipTrigger
+  _tooltip: {fileID: 456747945}
 --- !u!1 &801514062
 GameObject:
   m_ObjectHideFlags: 0
@@ -913,9 +927,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 520883939f7357241a8df210f6f21220, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackTooltip
+  _tooltip: {fileID: 456747945}
   _attackNumber: 2
   _turnExecute: {fileID: 1916887092}
-  _tooltip: {fileID: 456747945}
 --- !u!1 &1119690293
 GameObject:
   m_ObjectHideFlags: 0
@@ -930,6 +944,7 @@ GameObject:
   - component: {fileID: 1119690297}
   - component: {fileID: 1119690296}
   - component: {fileID: 1119690295}
+  - component: {fileID: 1119690300}
   m_Layer: 0
   m_Name: KIFighter (2)
   m_TagString: Fighter
@@ -1096,6 +1111,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterAttributes
   Data: {fileID: 0}
+--- !u!114 &1119690300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119690293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6ff3b22e1541641960e2057bcca067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterTooltipTrigger
+  _tooltip: {fileID: 456747945}
 --- !u!1 &1122180906
 GameObject:
   m_ObjectHideFlags: 0
@@ -1162,8 +1190,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1401,6 +1429,7 @@ GameObject:
   - component: {fileID: 1156560051}
   - component: {fileID: 1156560050}
   - component: {fileID: 1156560049}
+  - component: {fileID: 1156560054}
   m_Layer: 0
   m_Name: PlayerFighter (1)
   m_TagString: Fighter
@@ -1567,6 +1596,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterAttributes
   Data: {fileID: 0}
+--- !u!114 &1156560054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156560047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6ff3b22e1541641960e2057bcca067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterTooltipTrigger
+  _tooltip: {fileID: 456747945}
 --- !u!1 &1206713482
 GameObject:
   m_ObjectHideFlags: 0
@@ -1752,6 +1794,7 @@ GameObject:
   - component: {fileID: 1376070012}
   - component: {fileID: 1376070011}
   - component: {fileID: 1376070010}
+  - component: {fileID: 1376070015}
   m_Layer: 0
   m_Name: KIFighter (1)
   m_TagString: Fighter
@@ -1918,6 +1961,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterAttributes
   Data: {fileID: 0}
+--- !u!114 &1376070015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376070008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6ff3b22e1541641960e2057bcca067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterTooltipTrigger
+  _tooltip: {fileID: 456747945}
 --- !u!1 &1472155280
 GameObject:
   m_ObjectHideFlags: 0
@@ -1932,6 +1988,7 @@ GameObject:
   - component: {fileID: 1472155284}
   - component: {fileID: 1472155285}
   - component: {fileID: 1472155286}
+  - component: {fileID: 1472155287}
   m_Layer: 0
   m_Name: KIFighter
   m_TagString: Fighter
@@ -2098,6 +2155,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarUpdater
   _barsPrefab: {fileID: 8384802388159603054, guid: 996cebf562944ec44b994b909a421571, type: 3}
   _offset: {x: 0, y: 1.5, z: 0}
+--- !u!114 &1472155287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1472155280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6ff3b22e1541641960e2057bcca067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterTooltipTrigger
+  _tooltip: {fileID: 456747945}
 --- !u!1 &1634432236
 GameObject:
   m_ObjectHideFlags: 0
@@ -2244,9 +2314,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 520883939f7357241a8df210f6f21220, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackTooltip
+  _tooltip: {fileID: 456747945}
   _attackNumber: 1
   _turnExecute: {fileID: 1916887092}
-  _tooltip: {fileID: 456747945}
 --- !u!1 &1682381825
 GameObject:
   m_ObjectHideFlags: 0
@@ -2261,6 +2331,7 @@ GameObject:
   - component: {fileID: 1682381829}
   - component: {fileID: 1682381828}
   - component: {fileID: 1682381827}
+  - component: {fileID: 1682381832}
   m_Layer: 0
   m_Name: PlayerFighter (2)
   m_TagString: Fighter
@@ -2427,6 +2498,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FighterAttributes
   Data: {fileID: 0}
+--- !u!114 &1682381832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682381825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6ff3b22e1541641960e2057bcca067, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterTooltipTrigger
+  _tooltip: {fileID: 456747945}
 --- !u!1 &1916887087
 GameObject:
   m_ObjectHideFlags: 0
