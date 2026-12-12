@@ -8,4 +8,13 @@ public class Attacks : ScriptableObject
     public int AttackPrecision;
     public int StaminaCost;
     [SerializeField] public AttackType AttackType;
+    
+    public string GetDescription()
+    {
+        return 
+               "Type: " + AttackType + "\n" +
+               "Power: " + Damage + "\n" +
+               "Precision: " + AttackPrecision + "\n" +
+               "Stamina: " + StaminaCost;
+    }
 }

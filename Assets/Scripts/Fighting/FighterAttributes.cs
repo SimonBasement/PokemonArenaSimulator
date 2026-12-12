@@ -67,6 +67,20 @@ public class FighterAttributes : MonoBehaviour
           GetComponent<SpriteRenderer>().sprite = _picutreFront;
      }
      
+     public string GetDescription()
+     {
+          return "<b>" + _name + "</b>\n" +
+                 "Health: " + Mathf.Max(0, _health) + "/" + _startHealth + "\n" +
+                 "Stamina: " + _stamina + "/" + _startStamina + "\n" +
+                 "Damage: " + _damage + "\n" +
+                 "Defense: " + _defense + "\n" +
+                 "Special Attack: " + _specialAttack + "\n" +
+                 "Special Defense: " + _specialDefense + "\n" +
+                 "Speed: " + _speed + "\n" +
+                 "Agility: " + _agility + "\n" +
+                 "Precision: " + _precision;
+     }
+     
      public void ReduceHealth(int damage)
      {
           _health -= damage;
