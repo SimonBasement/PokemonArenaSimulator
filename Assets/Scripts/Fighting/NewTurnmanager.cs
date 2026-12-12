@@ -24,7 +24,6 @@ public class NewTurnmanager : MonoBehaviour
         _team1.CopyTo(_order, 0);
         _team2.CopyTo(_order, _team1.Length);
 
-        foreach (FighterAttributes fighter in _order) fighter.InitData();
 
         // fastest first
         Array.Sort(_order, (a, b) => b.GetSpeed().CompareTo(a.GetSpeed()));

@@ -2,28 +2,33 @@ using UnityEngine;
 
 public class RosterManager : MonoBehaviour
 {
-    public static RosterManager Instance { get; private set; }
-    
-    private RosterInfo _playerRoster;
-    private RosterInfo _kiRoster;
+    [SerializeField] private FighterAttributes[] _playerFighters; // the 3 player fighter objects
+    [SerializeField] private FighterAttributes[] _kiFighters; // the 3 KI fighter objects
 
-    [SerializeField] private GameObject _playerFighter;
-    [SerializeField] private GameObject _kiFighter;
-    void Start()
+    private void Awake()
     {
-        _playerRoster = GameObject.FindGameObjectWithTag("PlayerRoster").GetComponent<RosterInfo>();
-        _kiRoster = GameObject.FindGameObjectWithTag("KIRoster").GetComponent<RosterInfo>();
-        
-        InitFighters();
+        RosterInfo playerRoster = GameObject.FindGameObjectWithTag("PlayerRoster").GetComponent<RosterInfo>();
+        RosterInfo kiRoster = GameObject.FindGameObjectWithTag("KIRoster").GetComponent<RosterInfo>();
+
+        InitTeam(playerRoster, _playerFighters);
+        InitTeam(kiRoster, _kiFighters);
     }
 
-    private void InitFighters()
+    private void InitTeam(RosterInfo roster, FighterAttributes[] fighters)
     {
-        _playerFighter.GetComponent<FighterAttributes>().Data = _playerRoster.Fighter1;
-        _playerFighter.GetComponent<FighterAttributes>().InitData();
-        
-        _kiFighter.GetComponent<FighterAttributes>().Data = _kiRoster.Fighter1;
-        _kiFighter.GetComponent<FighterAttributes>().InitData();
+        Fighter[] data = { roster.Fighter1, roster.Fighter2, roster.Fighter3 };
+
+        for (int i = 0; i < fighters.Length && i < data.Length; i++)
+        {
+            if (data[i] == null)
+            {
+                Debug.LogWarning(roster.TeamName + " has no fighter in slot " + (i + 1), roster);
+                continue;
+            }
+
+            fighters[i].Data = data[i];
+            fighters[i].InitData();
+        }
     }
-    
 }
+

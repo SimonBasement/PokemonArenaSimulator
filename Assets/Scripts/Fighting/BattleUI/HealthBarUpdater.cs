@@ -1,46 +1,30 @@
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
 
 public class HealthBarUpdater : MonoBehaviour
 {
-    [SerializeField] private Slider _healthSlider;
-    [SerializeField] private Slider _staminaSlider;
-    [SerializeField] private TextMeshProUGUI _healthCount;
-    [SerializeField] private TextMeshProUGUI _name;
-    FighterAttributes _fighterAttributes;
+    [SerializeField] private FighterBars _barsPrefab;
+    [SerializeField] private Vector3 _offset = new Vector3(0f, 1.5f, 0f); // position above the fighter
+
+    private FighterAttributes _fighter;
+    private FighterBars _bars;
 
     private void Awake()
     {
-        _fighterAttributes = GetComponent<FighterAttributes>();
+        _fighter = GetComponent<FighterAttributes>();
+
+        if (_barsPrefab == null)
+        {
+            Debug.LogError(name + ": Bars Prefab is empty!", this);
+            return;
+        }
+
+        _bars = Instantiate(_barsPrefab, transform);
+        _bars.transform.localPosition = _offset;
     }
 
     public void ValueChange()
     {
-        SetSlider();
-        SetHealthCount();
-        SetName();
-    }
-
-    private void SetSlider()
-    {
-        //Health Slider
-        int startHelath = _fighterAttributes.GetStartHealth();
-        int newHealth = _fighterAttributes.GetHealth();
-        _healthSlider.value = (float)newHealth / startHelath;
-        //Stamina Slider
-        int startStamina = _fighterAttributes.GetStartStamina();
-        int newStamina = _fighterAttributes.GetStamina();
-        _staminaSlider.value = (float)newStamina / startStamina; 
-    }
-
-    private void SetHealthCount()
-    {
-        _healthCount.text = _fighterAttributes.GetHealth() + "/" + _fighterAttributes.GetStartHealth();
-    }
-
-    private void SetName()
-    {
-        _name.text = _fighterAttributes.GetName();
+        _bars.HealthSlider.value = (float)_fighter.GetHealth() / _fighter.GetStartHealth();
+        _bars.StaminaSlider.value = (float)_fighter.GetStamina() / _fighter.GetStartStamina();
     }
 }

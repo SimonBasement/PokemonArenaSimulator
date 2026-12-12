@@ -2,21 +2,17 @@ using UnityEngine;
 
 public class TurnCalculator : MonoBehaviour
 {
-    [SerializeField] private AnnouncerManager _announcerManager;
-    public void DelegateAttack(Attacks attack, FighterAttributes attacker, FighterAttributes target)
+    public bool DelegateAttack(Attacks attack, FighterAttributes attacker, FighterAttributes target)
     {
-        if (CheckViable(attack, attacker))
-        {
-            attacker.ReduceStamina(attack.StaminaCost);
+        if (!CheckViable(attack, attacker)) return false;
 
-            if (attack.AttackType == AttackType.Damage) { DamageAtack(attack, attacker, target); }
-            if (attack.AttackType == AttackType.Buff) { BuffAttack(attack, attacker, target); }
-            if (attack.AttackType == AttackType.Nerf) { NerfAttack(attack, attacker, target); }
-        }
-        else
-        {
-            StartCoroutine(_announcerManager.SayNoStamina(attacker, attack));
-        }
+        attacker.ReduceStamina(attack.StaminaCost);
+
+        if (attack.AttackType == AttackType.Damage) { DamageAtack(attack, attacker, target); }
+        if (attack.AttackType == AttackType.Buff) { BuffAttack(attack, attacker, target); }
+        if (attack.AttackType == AttackType.Nerf) { NerfAttack(attack, attacker, target); }
+
+        return true;
     }
 
     private bool CheckViable(Attacks attack, FighterAttributes attacker)
@@ -26,8 +22,10 @@ public class TurnCalculator : MonoBehaviour
 
     private void DamageAtack(Attacks attack, FighterAttributes attacker, FighterAttributes target)
     {
-        int damage = attack.Damage + attacker.GetDamage() - (target.GetDefense() / 2);
-        target.ReduceHealth(Mathf.Max(0, damage));
+        float defenseMult = 100f / (100f + (float)target.GetDefense()); //the factor of how much of the damage gets through; Higher defense means lower mult
+        float attackMult = Mathf.Clamp(0.5f + attacker.GetDamage() / 100f, 0.25f, 2f);
+        float damage = (float)attack.Damage * attackMult * defenseMult;
+        target.ReduceHealth(Mathf.Max(1, Mathf.RoundToInt(damage)));
     }
 
     private void BuffAttack(Attacks attack, FighterAttributes attacker, FighterAttributes target)
