@@ -13,6 +13,9 @@ public class NewTurnmanager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _attack2Button;
     [SerializeField] private AnnouncerManager _announcerManager;
 
+    [SerializeField] private GameObject _indicatorPrefab;
+    private GameObject _indicator;
+
     private FighterAttributes[] _order;
     private int _fighterIndex = -1;
     private int _roundCount = 0;
@@ -56,11 +59,15 @@ public class NewTurnmanager : MonoBehaviour
         FighterAttributes current = _order[_fighterIndex];
         current.GainStamina();
         GetComponent<TurnExecute>().CurrentFighter = current;
+
+        Destroy(_indicator);
+        _indicator = Instantiate(_indicatorPrefab, current.GetComponentInParent<Transform>());
         
         StartCoroutine(_announcerManager.SayWhosTurn(current));
         _attack1Button.text = current.GetAttack1().AttackName;
         _attack2Button.text = current.GetAttack2().AttackName;
         UpdateBars();
+
     }
     
     private void UpdateBars()
