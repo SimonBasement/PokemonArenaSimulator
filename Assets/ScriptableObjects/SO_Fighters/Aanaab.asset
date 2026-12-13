@@ -24,5 +24,5 @@ MonoBehaviour:
   _speed: 80
   Attack1: {fileID: 11400000, guid: a7dfbf41b064c7e43baea1b9df1efd6e, type: 2}
   Attack2: {fileID: 11400000, guid: 82479feb9c253204ba86d6a6f7f1f241, type: 2}
-  PicutreFront: {fileID: 1358424781675055597, guid: 93ee3651701259f4e851976490441747, type: 3}
-  PicutreBack: {fileID: 1358424781675055597, guid: 93ee3651701259f4e851976490441747, type: 3}
+  PicutreFront: {fileID: 8644608577048307198, guid: 806d494523da3804f95ee4b19a8d39a2, type: 3}
+  PicutreBack: {fileID: -4571828015118065507, guid: 368caee8912c49f4aab38e4f2bbe876b, type: 3}

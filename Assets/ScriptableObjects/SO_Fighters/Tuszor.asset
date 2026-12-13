@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951cdb2c1fc2fa6469e3bb30e7335a4c, type: 3}
+  m_Name: Tuszor
+  m_EditorClassIdentifier: Assembly-CSharp::Fighter
+  _name: Tuszor
+  _health: 40
+  _stamina: 70
+  _damage: 30
+  _agility: 90
+  _precision: 70
+  _specialAttack: 80
+  _specialDefense: 40
+  _defense: 30
+  _speed: 80
+  Attack1: {fileID: 11400000, guid: 82479feb9c253204ba86d6a6f7f1f241, type: 2}
+  Attack2: {fileID: 11400000, guid: 1bd9fbab560127f43ad99e47d2f3eb69, type: 2}
+  PicutreFront: {fileID: 8644608577048307198, guid: bfdb7360937e01e44bc9233d6d00b31f, type: 3}
+  PicutreBack: {fileID: 3615147600836554367, guid: e94025b596650e047ad5eae82b18c920, type: 3}
