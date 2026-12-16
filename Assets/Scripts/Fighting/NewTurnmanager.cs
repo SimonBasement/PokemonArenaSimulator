@@ -5,8 +5,11 @@ using UnityEngine.UI;
 
 public class NewTurnmanager : MonoBehaviour
 {
-    [SerializeField] private FighterAttributes[] _team1;
-    [SerializeField] private FighterAttributes[] _team2;
+    [SerializeField] private Transform _playerTeam;
+    [SerializeField] private Transform _kiTeam;
+    
+    private FighterAttributes[] _team1;
+    private FighterAttributes[] _team2;
     [SerializeField] private int _maxRounds = 10;
     
     [SerializeField] private TextMeshProUGUI _attack1Button;
@@ -22,6 +25,8 @@ public class NewTurnmanager : MonoBehaviour
 
     private void Start()
     {
+        _team1 = _playerTeam.GetComponentsInChildren<FighterAttributes>();
+        _team2 = _kiTeam.GetComponentsInChildren<FighterAttributes>();
         // put both teams into one array
         _order = new FighterAttributes[_team1.Length + _team2.Length];
         _team1.CopyTo(_order, 0);
@@ -68,6 +73,12 @@ public class NewTurnmanager : MonoBehaviour
         _attack2Button.text = current.GetAttack2().AttackName;
         UpdateBars();
 
+        //handle if enemy turn
+        bool isEnemy = current.transform.IsChildOf(_kiTeam);
+        _attack1Button.GetComponentInParent<Button>().interactable = !isEnemy;
+        _attack2Button.GetComponentInParent<Button>().interactable = !isEnemy;
+
+        if (isEnemy) GetComponent<EnemyAI>().TakeTurn(current, _team1);
     }
     
     private void UpdateBars()

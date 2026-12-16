@@ -33,7 +33,7 @@ public class TurnExecute : MonoBehaviour
         _isBusy = true; // blocks the buttons during the messages
         bool success = GetComponent<TurnCalculator>().DelegateAttack(attack, CurrentFighter, _target);
 
-        if (success) yield return _announcerManager.SayAttack(CurrentFighter, attack);
+        if (success) yield return _announcerManager.SayAttack(CurrentFighter, _target, attack);
         else yield return _announcerManager.SayNoStamina(CurrentFighter, attack);
 
         _isBusy = false;

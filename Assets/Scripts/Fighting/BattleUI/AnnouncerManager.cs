@@ -18,9 +18,9 @@ public class AnnouncerManager : MonoBehaviour
         yield return new WaitForSeconds(_waitTime);
     }
     
-    public IEnumerator SayAttack(FighterAttributes fighter, Attacks attack)
+    public IEnumerator SayAttack(FighterAttributes fighter, FighterAttributes target, Attacks attack)
     {
-        _announcer.text = fighter.GetName() + " used " + attack.AttackName;
+        _announcer.text = fighter.GetName() + " used " + attack.AttackName + " on " + target.GetName();
         yield return new WaitForSeconds(_waitTime);
     }
     

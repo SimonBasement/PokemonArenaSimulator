@@ -2565,6 +2565,7 @@ GameObject:
   - component: {fileID: 1916887090}
   - component: {fileID: 1916887092}
   - component: {fileID: 1916887091}
+  - component: {fileID: 1916887093}
   m_Layer: 0
   m_Name: TurnManager
   m_TagString: Untagged
@@ -2599,14 +2600,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b1a3f4345b46944e88e0d56fe1646c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewTurnmanager
-  _team1:
-  - {fileID: 769195967}
-  - {fileID: 1156560053}
-  - {fileID: 1682381831}
-  _team2:
-  - {fileID: 1472155282}
-  - {fileID: 1376070014}
-  - {fileID: 1119690299}
+  _playerTeam: {fileID: 711301258}
+  _kiTeam: {fileID: 1206713483}
   _maxRounds: 10
   _attack1Button: {fileID: 116228276}
   _attack2Button: {fileID: 1251776239}
@@ -2638,6 +2633,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TurnExecute
   CurrentFighter: {fileID: 0}
   _announcerManager: {fileID: 1924253171}
+--- !u!114 &1916887093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916887087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6726e3a259e28584da1e4aaf2aaa9b90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  _thinkTime: 1.5
+  _attackCount: 2
 --- !u!1 &1924253167
 GameObject:
   m_ObjectHideFlags: 0
