@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class RosterManager : MonoBehaviour
 {
-    [SerializeField] private FighterAttributes[] _playerFighters; // the 3 player fighter objects
-    [SerializeField] private FighterAttributes[] _kiFighters; // the 3 KI fighter objects
+    [SerializeField] private FighterAttributes[] _playerFighters; 
+    [SerializeField] private FighterAttributes[] _kiFighters; 
 
     private void Awake()
     {
@@ -16,7 +16,7 @@ public class RosterManager : MonoBehaviour
 
     private void InitTeam(RosterInfo roster, FighterAttributes[] fighters)
     {
-        Fighter[] data = { roster.Fighter1, roster.Fighter2, roster.Fighter3 };
+        Fighter[] data = roster.Fighters;
 
         for (int i = 0; i < fighters.Length && i < data.Length; i++)
         {
