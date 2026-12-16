@@ -9,6 +9,7 @@ public abstract class TooltipTrigger : MonoBehaviour, IPointerEnterHandler, IPoi
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        Debug.Log("Hover " + name);
         string text = GetText();
         if (!string.IsNullOrEmpty(text)) _tooltip.Show(text, eventData.position);
     }
