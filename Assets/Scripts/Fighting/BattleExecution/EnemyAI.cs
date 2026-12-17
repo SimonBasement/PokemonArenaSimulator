@@ -24,7 +24,7 @@ public class EnemyAI : MonoBehaviour
                 attack = enemy.GetAttack2();
                 execute.Attack2();
                 break;
-            default: // attack 1 in case random fails
+            default: // attack 1 is default in case random fails
                 attack = enemy.GetAttack1();
                 execute.Attack1();
                 break;
@@ -38,7 +38,10 @@ public class EnemyAI : MonoBehaviour
     private FighterAttributes GetTarget(FighterAttributes[] team)
     {
         FighterAttributes target;
-        do { target = team[Random.Range(0, team.Length)]; }
+        do
+        {
+            target = team[Random.Range(0, team.Length)];
+        }
         while (target.GetHealth() <= 0);
         return target;
     }

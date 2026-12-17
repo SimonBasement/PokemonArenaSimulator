@@ -37,7 +37,7 @@ public class TurnExecute : MonoBehaviour
         else yield return _announcerManager.SayNoStamina(CurrentFighter, attack);
 
         _isBusy = false;
-        GetComponent<NewTurnmanager>().NextTurn();
+        GetComponent<Turnmanager>().NextTurn();
     }
 
     public void GetTarget(FighterAttributes clicked)

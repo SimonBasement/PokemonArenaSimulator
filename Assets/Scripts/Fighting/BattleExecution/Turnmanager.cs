@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class NewTurnmanager : MonoBehaviour
+public class Turnmanager : MonoBehaviour
 {
     [SerializeField] private Transform _playerTeam;
     [SerializeField] private Transform _kiTeam;

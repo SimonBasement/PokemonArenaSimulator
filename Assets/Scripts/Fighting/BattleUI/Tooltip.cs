@@ -21,10 +21,15 @@ public class Tooltip : MonoBehaviour
 
     public void Move(Vector2 screenPosition)
     {
-        if (screenPosition.y > 300)
+        RectTransform rect = (RectTransform)transform;
+        
+        float height = rect.rect.height * rect.lossyScale.y; // height of the tooltip in pixels
+
+        if (screenPosition.y > Screen.height - height)
         {
-            screenPosition.y = 300;
+            screenPosition.y = Screen.height - height;
         }
+
         transform.position = screenPosition;
     }
 
